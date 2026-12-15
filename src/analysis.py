@@ -37,3 +37,10 @@ def sales_by_month(rows):
         month = row["date"][:7]
         result[month] = result.get(month, 0) + float(row["total"])
     return result
+
+def sales_by_region(rows, region):
+    total = 0
+    for row in rows:
+        if row["region"] == region:
+            total += float(row["total"])
+    return total

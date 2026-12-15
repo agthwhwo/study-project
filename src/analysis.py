@@ -10,3 +10,10 @@ def total_sales(rows):
 
 def count_rows(rows):
     return len(rows)
+
+def sales_by_product(rows):
+    result = {}
+    for row in rows:
+        product = row["product"]
+        result[product] = result.get(product, 0) + float(row["total"])
+    return result

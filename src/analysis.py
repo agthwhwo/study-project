@@ -17,3 +17,16 @@ def sales_by_product(rows):
         product = row["product"]
         result[product] = result.get(product, 0) + float(row["total"])
     return result
+
+def best_product(rows):
+    totals = sales_by_product(rows)
+
+    best_name = ""
+    best_total = 0
+
+    for product in totals:
+        if totals[product] > best_total:
+            best_name = product
+            best_total = totals[product]
+
+    return best_name

@@ -1,5 +1,6 @@
 from load_data import load_data
 import numpy as np
+import matplotlib.pyplot as plt
 def total_sales(rows):
     total = 0
 
@@ -100,3 +101,49 @@ table = np.array([
 print(f"Форма таблицы: {table.shape}")
 print(f"Первые три строки:\n {table[:3, :2]}")
 
+months = sorted(month_totals)
+monthly_values = [month_totals[month] for month in months]
+
+fig, ax = plt.subplots()
+ax.plot(months, monthly_values, marker="o")
+ax.set_title("Выручка по месяцам")
+ax.set_xlabel("Месяц")
+ax.set_ylabel("Выручка")
+fig.savefig("charts/by_month.png", dpi=160, bbox_inches="tight")
+plt.close(fig)
+
+products = list(product_totals.keys())
+product_values = list(product_totals.values())
+
+fig, ax = plt.subplots()
+ax.bar(products, product_values)
+ax.set_title("Выручка по товарам")
+ax.set_xlabel("Товар")
+ax.set_ylabel("Выручка")
+ax.set_ylim(bottom=0)
+plt.xticks(rotation=45, ha="right")
+fig.savefig("charts/by_product.png", dpi=160, bbox_inches="tight")
+plt.close(fig)
+
+
+totals = [float(row["total"]) for row in rows]
+
+fig, ax = plt.subplots()
+ax.hist(totals, bins=10)
+ax.set_title("Распределение сумм заказов")
+ax.set_xlabel("Сумма заказа")
+ax.set_ylabel("Количество заказов")
+fig.savefig("charts/sales_histogram.png", dpi=160, bbox_inches="tight")
+plt.close(fig)
+
+
+prices = [float(row["unit_price"]) for row in rows]
+quantities = [int(row["quantity"]) for row in rows]
+
+fig, ax = plt.subplots()
+ax.scatter(prices, quantities)
+ax.set_title("Цена и количество товара")
+ax.set_xlabel("Цена за единицу")
+ax.set_ylabel("Количество")
+fig.savefig("charts/price_quantity.png", dpi=160, bbox_inches="tight")
+plt.close(fig)

@@ -44,3 +44,11 @@ def sales_by_region(rows, region):
         if row["region"] == region:
             total += float(row["total"])
     return total
+
+
+
+def average_calculated_sales(rows):
+    total = 0
+    for row in rows:
+        total += float(row["unit_price"]) * int(row["quantity"])
+    return total / len(rows)

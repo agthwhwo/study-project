@@ -30,3 +30,10 @@ def best_product(rows):
             best_total = totals[product]
 
     return best_name
+
+def sales_by_month(rows):
+    result = {}
+    for row in rows:
+        month = row["date"][:7]
+        result[month] = result.get(month, 0) + float(row["total"])
+    return result

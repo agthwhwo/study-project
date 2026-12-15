@@ -8,6 +8,5 @@ def total_sales(rows):
 
     return total
 
-
-d = load_data('data/sample-sales.csv')
-print(total_sales(d))
+def count_rows(rows):
+    return len(rows)

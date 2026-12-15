@@ -45,10 +45,39 @@ def sales_by_region(rows, region):
             total += float(row["total"])
     return total
 
-
-
 def average_calculated_sales(rows):
     total = 0
     for row in rows:
         total += float(row["unit_price"]) * int(row["quantity"])
     return total / len(rows)
+
+rows = load_data("data/sample-sales.csv")
+
+product_totals = sales_by_product(rows)
+month_totals = sales_by_month(rows)
+
+answers = []
+answers.append(f"Строк в файле: {count_rows(rows)}")
+answers.append(f"Общая выручка: {total_sales(rows):.2f}")
+answers.append(f"Самый доходный товар: {best_product(rows)}")
+
+answers.append("Выручка по товарам:")
+for product, amount in product_totals.items():
+    answers.append(f"{product}: {amount:.2f}")
+
+answers.append("Выручка по месяцам:")
+for month, amount in sorted(month_totals.items()):
+    answers.append(f"{month}: {amount:.2f}")
+
+answers.append(f"Выручка в регионе North: {sales_by_region(rows, 'North'):.2f}")
+answers.append(f"Выручка в регионе South: {sales_by_region(rows, 'South'):.2f}")
+answers.append(
+    f"Среднее по формуле цена x количество: "
+    f"{average_calculated_sales(rows):.2f}"
+)
+
+for line in answers:
+    print(line)
+
+with open("results/answers.txt", "w", encoding="utf-8") as file:
+    file.write("\n".join(answers))

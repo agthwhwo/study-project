@@ -1,5 +1,5 @@
 from load_data import load_data
-
+import numpy as np
 def total_sales(rows):
     total = 0
 
@@ -81,3 +81,22 @@ for line in answers:
 
 with open("results/answers.txt", "w", encoding="utf-8") as file:
     file.write("\n".join(answers))
+    
+    
+print('\nNUMPY блок:\n')
+values = np.array([float(row["total"]) for row in rows])
+
+print(f"Форма массива: {values.shape}")
+print(f"Среднее и максимум: {values.mean()} {values.max()}")
+
+above_average = values[values > values.mean()]
+print(f"Значений выше среднего: {len(above_average)}")
+
+table = np.array([
+    [float(row["unit_price"]), int(row["quantity"])]
+    for row in rows
+])
+
+print(f"Форма таблицы: {table.shape}")
+print(f"Первые три строки:\n {table[:3, :2]}")
+
